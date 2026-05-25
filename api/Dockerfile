@@ -2,10 +2,6 @@ FROM ruby:3.3-bookworm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
-    cmake \
-    libgomp1 \
-    libblas-dev \
-    liblapack-dev \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -17,7 +13,7 @@ RUN bundle config set --local path 'vendor/bundle' && \
 COPY api/*.rb .
 
 COPY references/ ./references/
-COPY faiss_index.ivf /app/references/faiss_index.ivf
+COPY model_params.json ./
 
 ENV RUBY_GC_HEAP_GROWTH_MAX_SLOTS=40000
 ENV RUBY_GC_HEAP_INIT_SLOTS=40000

@@ -9,3 +9,4 @@ proxy/target/
 *.py
 *.csv
 __pycache__/
+/model_params.json

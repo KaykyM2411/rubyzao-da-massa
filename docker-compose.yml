@@ -9,6 +9,10 @@ services:
     depends_on:
       - api1
       - api2
+    ulimits:
+      nofile:
+        soft: 32768
+        hard: 32768
     deploy:
       resources:
         limits:
@@ -24,17 +28,9 @@ services:
     container_name: rinha-api1
     environment:
       - INSTANCE_ID=1
-      - TRAIN_COUNT=500
-      - SAMPLE_RATE=1000
       - DISABLE_GC=0
-      - FAISS_NPROBE=8
       - AGOO_THREADS=4
-      - THRESHOLD=0.38
-      # Limit OpenMP / BLAS threads to avoid native crashes under contention
-      - OMP_NUM_THREADS=1
-      - OMP_THREAD_LIMIT=1
-      - OPENBLAS_NUM_THREADS=1
-      - MKL_NUM_THREADS=1
+      - THRESHOLD=0.4
     volumes:
       # Mount the prebuilt references directly from the repo to avoid
       # relying on /tmp/rinha_refs ownership (may be root-owned on some hosts).
@@ -54,17 +50,9 @@ services:
     container_name: rinha-api2
     environment:
       - INSTANCE_ID=2
-      - TRAIN_COUNT=500
-      - SAMPLE_RATE=1000
       - DISABLE_GC=0
-      - FAISS_NPROBE=8
       - AGOO_THREADS=4
-      - THRESHOLD=0.38
-      # Limit OpenMP / BLAS threads to avoid native crashes under contention
-      - OMP_NUM_THREADS=1
-      - OMP_THREAD_LIMIT=1
-      - OPENBLAS_NUM_THREADS=1
-      - MKL_NUM_THREADS=1
+      - THRESHOLD=0.4
     volumes:
       - /home/kaykym/rubyzao-da-massa/references:/app/references:ro
     deploy:
