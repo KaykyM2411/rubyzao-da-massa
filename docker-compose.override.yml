@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  api1:
+    environment:
+      - TRAIN_COUNT=50
+      - SAMPLE_RATE=10000
+  api2:
+    environment:
+      - TRAIN_COUNT=50
+      - SAMPLE_RATE=10000

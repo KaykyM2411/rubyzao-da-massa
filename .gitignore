@@ -1,0 +1,11 @@
+faiss_index.ivf
+references/faiss_index.ivf
+references/labels.json
+references/references.json.gz
+test/results.json
+test/k6
+api/vendor/
+proxy/target/
+*.py
+*.csv
+__pycache__/

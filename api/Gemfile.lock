@@ -1,0 +1,42 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    bigdecimal (4.1.2)
+    faiss (0.6.1)
+      numo-narray-alt (>= 0.10)
+      rice (>= 4.11.5)
+    iodine (0.7.58)
+    numo-narray-alt (0.10.4)
+    oj (3.17.1)
+      bigdecimal (>= 3.0)
+      ostruct (>= 0.2)
+    ostruct (0.6.3)
+    rack (3.2.6)
+    rice (4.12.0)
+    roda (3.104.0)
+      rack
+
+PLATFORMS
+  x86_64-linux
+
+DEPENDENCIES
+  faiss (~> 0.6)
+  iodine (~> 0.7)
+  numo-narray-alt (~> 0.10)
+  oj (~> 3.16)
+  roda (~> 3.103)
+
+CHECKSUMS
+  bigdecimal (4.1.2) sha256=53d217666027eab4280346fba98e7d5b66baaae1b9c3c1c0ffe89d48188a3fbd
+  bundler (4.0.12) sha256=7f8b757d28dfb636e7b24fba2344ac6dd13b5b24f4b46d62573d483f211825ac
+  faiss (0.6.1) sha256=ebd7f27569eee9ba40bf576b33d4f6421bbd3f335641e4e2738b1cd12fef6ac5
+  iodine (0.7.58) sha256=d42f3a00bc35bf1a57aba942096df323d0c46b502cd58cde765cc40304f86b49
+  numo-narray-alt (0.10.4) sha256=99e57d0ed56070bca2af581c9d97224dd4bb50f832cc28f67280b62ebc595bb5
+  oj (3.17.1) sha256=b00687f10bf68a32bfb633b87624174faf0989a5c96aff2f3f96f992717ce782
+  ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
+  rack (3.2.6) sha256=5ed78e1f73b2e25679bec7d45ee2d4483cc4146eb1be0264fc4d94cb5ef212c2
+  rice (4.12.0) sha256=672c369ca706ff5be46695537f51e1a3db262c1b789af5b967ef477f25111dfd
+  roda (3.104.0) sha256=1b1e64a4634a99c737b251b6f94cba7625c01755b0db4cb62280bebe49c898f7
+
+BUNDLED WITH
+  4.0.12

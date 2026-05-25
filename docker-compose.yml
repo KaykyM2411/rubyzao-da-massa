@@ -1,0 +1,80 @@
+services:
+  proxy:
+    build:
+      context: proxy
+      dockerfile: Dockerfile
+    container_name: rinha-proxy
+    ports:
+      - "9999:9999"
+    depends_on:
+      - api1
+      - api2
+    deploy:
+      resources:
+        limits:
+          cpus: "0.45"
+          memory: "10MB"
+    networks:
+      - rinha-net
+
+  api1:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: rinha-api1
+    environment:
+      - INSTANCE_ID=1
+      - TRAIN_COUNT=500
+      - SAMPLE_RATE=1000
+      - DISABLE_GC=0
+      - FAISS_NPROBE=8
+      - AGOO_THREADS=4
+      - THRESHOLD=0.38
+      # Limit OpenMP / BLAS threads to avoid native crashes under contention
+      - OMP_NUM_THREADS=1
+      - OMP_THREAD_LIMIT=1
+      - OPENBLAS_NUM_THREADS=1
+      - MKL_NUM_THREADS=1
+    volumes:
+      # Mount the prebuilt references directly from the repo to avoid
+      # relying on /tmp/rinha_refs ownership (may be root-owned on some hosts).
+      - /home/kaykym/rubyzao-da-massa/references:/app/references:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "0.45"
+          memory: "170MB"
+    networks:
+      - rinha-net
+
+  api2:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: rinha-api2
+    environment:
+      - INSTANCE_ID=2
+      - TRAIN_COUNT=500
+      - SAMPLE_RATE=1000
+      - DISABLE_GC=0
+      - FAISS_NPROBE=8
+      - AGOO_THREADS=4
+      - THRESHOLD=0.38
+      # Limit OpenMP / BLAS threads to avoid native crashes under contention
+      - OMP_NUM_THREADS=1
+      - OMP_THREAD_LIMIT=1
+      - OPENBLAS_NUM_THREADS=1
+      - MKL_NUM_THREADS=1
+    volumes:
+      - /home/kaykym/rubyzao-da-massa/references:/app/references:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "0.45"
+          memory: "170MB"
+    networks:
+      - rinha-net
+
+networks:
+  rinha-net:
+    driver: bridge
