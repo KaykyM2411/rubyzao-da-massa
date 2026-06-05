@@ -92,7 +92,8 @@ server.boot
 threads = (ENV['AGOO_THREADS'] || '4').to_i
 STDERR.puts "AGOO config: threads=#{threads} pid=#{Process.pid}"
 
-Agoo::Server.init(3000, '.', thread_count: threads)
+api_port = (ENV['PORT'] || '3000').to_i
+Agoo::Server.init(api_port, '.', thread_count: threads)
 Agoo::Server.handle(nil, '**', server)
 Agoo::Server.start
 sleep

@@ -29,4 +29,4 @@ ENV RUBY_YJIT_EXEC_MEM_SIZE=8
 
 EXPOSE 3000
 
-CMD ["bundle", "exec", "ruby", "raw_server.rb"]
+CMD ["bundle", "exec", "ruby", "app.rb"]

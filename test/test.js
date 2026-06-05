@@ -56,7 +56,7 @@ export default function () {
     const expectedApproved = entry.expected_approved;
 
     const apiHost = __ENV.API_HOST || 'localhost';
-    const apiPort = __ENV.API_PORT || '9998';
+    const apiPort = __ENV.API_PORT || '9999';
     const res = http.post(
         `http://${apiHost}:${apiPort}/fraud-score`,
         JSON.stringify(entry.request),

@@ -11,7 +11,7 @@ services:
       - api2
     environment:
       - BACKEND_1=api1:3000
-      - BACKEND_2=api2:3000
+      - BACKEND_2=api2:3001
     deploy:
       resources:
         limits:
