@@ -9,15 +9,14 @@ services:
     depends_on:
       - api1
       - api2
-    ulimits:
-      nofile:
-        soft: 32768
-        hard: 32768
+    environment:
+      - BACKEND_1=api1:3000
+      - BACKEND_2=api2:3000
     deploy:
       resources:
         limits:
-          cpus: "0.45"
-          memory: "10MB"
+          cpus: "0.1"
+          memory: "20MB"
     networks:
       - rinha-net
 
@@ -27,19 +26,15 @@ services:
       dockerfile: api/Dockerfile
     container_name: rinha-api1
     environment:
-      - INSTANCE_ID=1
-      - DISABLE_GC=0
-      - AGOO_THREADS=4
-      - THRESHOLD=0.4
-    volumes:
-      # Mount the prebuilt references directly from the repo to avoid
-      # relying on /tmp/rinha_refs ownership (may be root-owned on some hosts).
-      - /home/kaykym/rubyzao-da-massa/references:/app/references:ro
+      - PORT=3000
+      - DISABLE_GC=1
+      - AGOO_THREADS=2
+      - THRESHOLD=0.01
     deploy:
       resources:
         limits:
           cpus: "0.45"
-          memory: "170MB"
+          memory: "160MB"
     networks:
       - rinha-net
 
@@ -49,17 +44,15 @@ services:
       dockerfile: api/Dockerfile
     container_name: rinha-api2
     environment:
-      - INSTANCE_ID=2
-      - DISABLE_GC=0
-      - AGOO_THREADS=4
-      - THRESHOLD=0.4
-    volumes:
-      - /home/kaykym/rubyzao-da-massa/references:/app/references:ro
+      - PORT=3001
+      - DISABLE_GC=1
+      - AGOO_THREADS=2
+      - THRESHOLD=0.01
     deploy:
       resources:
         limits:
           cpus: "0.45"
-          memory: "170MB"
+          memory: "160MB"
     networks:
       - rinha-net
 

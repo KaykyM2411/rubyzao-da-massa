@@ -1,0 +1,12 @@
+[
+  {"transaction":{"amount":50.0,"requested_at":"2026-03-11T14:30:00Z"},"customer":{"avg_amount":100.0},"merchant":{"avg_amount":150.0},"terminal":{"km_from_home":2.0}},
+  {"transaction":{"amount":5000.0,"requested_at":"2026-03-11T02:15:00Z"},"customer":{"avg_amount":200.0},"merchant":{"avg_amount":1000.0},"terminal":{"km_from_home":500.0}},
+  {"transaction":{"amount":200.0,"requested_at":"2026-03-11T18:45:00Z"},"customer":{"avg_amount":150.0},"merchant":{"avg_amount":300.0},"terminal":{"km_from_home":50.0}},
+  {"transaction":{"amount":5.0,"requested_at":"2026-03-11T10:00:00Z"},"customer":{"avg_amount":500.0},"merchant":{"avg_amount":10.0},"terminal":{"km_from_home":0.5}},
+  {"transaction":{"amount":9000.0,"requested_at":"2026-03-11T03:00:00Z"},"customer":{"avg_amount":50.0},"merchant":{"avg_amount":5000.0},"terminal":{"km_from_home":800.0}},
+  {"transaction":{"amount":100.0,"requested_at":"2026-03-11T08:30:00Z"},"customer":{"avg_amount":80.0},"merchant":{"avg_amount":120.0},"terminal":{"km_from_home":10.0}},
+  {"transaction":{"amount":3000.0,"requested_at":"2026-03-11T23:00:00Z"},"customer":{"avg_amount":300.0},"merchant":{"avg_amount":2000.0},"terminal":{"km_from_home":300.0}},
+  {"transaction":{"amount":25.0,"requested_at":"2026-03-11T12:00:00Z"},"customer":{"avg_amount":30.0},"merchant":{"avg_amount":50.0},"terminal":{"km_from_home":1.0}},
+  {"transaction":{"amount":7500.0,"requested_at":"2026-03-11T01:00:00Z"},"customer":{"avg_amount":1000.0},"merchant":{"avg_amount":3000.0},"terminal":{"km_from_home":600.0}},
+  {"transaction":{"amount":150.0,"requested_at":"2026-03-11T16:00:00Z"},"customer":{"avg_amount":120.0},"merchant":{"avg_amount":200.0},"terminal":{"km_from_home":15.0}}
+]

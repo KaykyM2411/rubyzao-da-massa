@@ -2,7 +2,6 @@ import http from 'k6/http';
 import { check } from 'k6';
 import { SharedArray } from 'k6/data';
 import { Counter } from 'k6/metrics';
-import { textSummary } from 'https://jslib.k6.io/k6-summary/0.0.1/index.js';
 import exec from 'k6/execution';
 
 const testData = new SharedArray('test-data', function () {
@@ -56,8 +55,10 @@ export default function () {
     const entry = testData[idx];
     const expectedApproved = entry.expected_approved;
 
+    const apiHost = __ENV.API_HOST || 'localhost';
+    const apiPort = __ENV.API_PORT || '9998';
     const res = http.post(
-        'http://localhost:9999/fraud-score',
+        `http://${apiHost}:${apiPort}/fraud-score`,
         JSON.stringify(entry.request),
         { headers: { 'Content-Type': 'application/json' }, timeout: '2001ms' }
     );

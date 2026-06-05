@@ -1,6 +1,3 @@
 source 'https://rubygems.org'
 
-gem 'agoo'
-gem 'oj', '~> 3.16'
-gem 'rack', '~> 3.1'
-gem 'concurrent-ruby'
+gem 'oj'
