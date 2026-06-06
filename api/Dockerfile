@@ -1,4 +1,4 @@
-FROM --platform=linux/amd64 ruby:3.3-bookworm
+FROM ruby:3.3-bookworm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
@@ -10,14 +10,9 @@ COPY api/Gemfile .
 RUN bundle config set --local path 'vendor/bundle' && \
     bundle install --jobs 4 --retry 3
 
-COPY ext ./ext
-RUN cd ext/fraud_detect && \
-    ruby extconf.rb && \
-    make -j$(nproc) && \
-    rm -f *.o
-
 COPY api/*.rb .
-COPY references/normalization.json references/mcc_risk.json references/example-payloads.json ./references/
+
+COPY references/ ./references/
 COPY model_params.json ./
 
 ENV RUBY_GC_HEAP_GROWTH_MAX_SLOTS=40000
